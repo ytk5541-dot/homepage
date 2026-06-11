@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advitia Labs | Engineering the Liquid Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-variant": "#283646",
+                "on-background": "#d6e4f9",
+                "primary-fixed-dim": "#4edea3",
+                "on-error-container": "#ffdad6",
+                "surface": "#061423",
+                "on-primary-fixed-variant": "#005236",
+                "error-container": "#93000a",
+                "secondary-fixed": "#d6e4f9",
+                "tertiary-fixed-dim": "#e9c400",
+                "on-secondary-container": "#a8b6ca",
+                "on-tertiary-fixed-variant": "#544600",
+                "on-tertiary": "#3a3000",
+                "on-secondary-fixed-variant": "#3a4859",
+                "error": "#ffb4ab",
+                "tertiary-container": "#bfa100",
+                "on-primary": "#003824",
+                "inverse-on-surface": "#243141",
+                "outline": "#86948a",
+                "secondary-container": "#3a4859",
+                "on-tertiary-fixed": "#221b00",
+                "background": "#061423",
+                "on-error": "#690005",
+                "outline-variant": "#3c4a42",
+                "secondary-fixed-dim": "#bac8dc",
+                "on-primary-fixed": "#002113",
+                "surface-container-high": "#1e2b3b",
+                "on-surface-variant": "#bbcabf",
+                "surface-container-lowest": "#020f1e",
+                "primary-fixed": "#6ffbbe",
+                "tertiary-fixed": "#ffe16d",
+                "surface-bright": "#2d3a4a",
+                "on-tertiary-container": "#453800",
+                "secondary": "#bac8dc",
+                "primary": "#4edea3",
+                "inverse-primary": "#006c49",
+                "surface-tint": "#4edea3",
+                "on-secondary": "#243141",
+                "on-secondary-fixed": "#0f1c2c",
+                "surface-container-low": "#0f1c2c",
+                "on-surface": "#d6e4f9",
+                "on-primary-container": "#00422b",
+                "surface-dim": "#061423",
+                "tertiary": "#e9c400",
+                "primary-container": "#10b981",
+                "surface-container": "#132030",
+                "inverse-surface": "#d6e4f9",
+                "surface-container-highest": "#283646"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .squish-button {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .squish-button:active {
+            transform: scale(0.92);
+        }
+        .glass-card {
+            background: rgba(40, 54, 70, 0.4);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 4rem;
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 4rem;
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar Navigation Shell -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 py-3 bg-[#061423]/40 backdrop-blur-2xl rounded-full mt-6 mx-auto w-[95%] max-w-7xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
+<div class="flex items-center gap-2">
+<svg class="w-8 h-8 inline" viewBox="0 0 64 64" fill="none" stroke="#e9c400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 10 C 32 10, 42 30, 32 50 C 22 30, 32 10, 32 10 Z"/>
+  <path d="M30 46 C 30 46, 16 38, 12 24 C 12 24, 16 16, 24 22 C 28 25, 30 38, 30 46 Z"/>
+  <path d="M34 46 C 34 46, 48 38, 52 24 C 52 24, 48 16, 40 22 C 36 25, 34 38, 34 46 Z"/>
+  <path d="M26 46 C 26 46, 10 44, 4 34 C 4 34, 10 32, 16 38 C 20 42, 26 46, 26 46 Z"/>
+  <path d="M38 46 C 38 46, 54 44, 60 34 C 60 34, 54 32, 48 38 C 44 42, 38 46, 38 46 Z"/>
+</svg>
+<span class="text-[#e9c400] font-black italic font-headline text-xl">Advitia Labs</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#4edea3] font-bold border-b-2 border-[#4edea3] pb-1 font-headline" href="#">Solutions</a>
+<a class="text-slate-400 hover:text-white transition-colors hover:scale-105 hover:bg-white/5 font-headline" href="#">Analytics</a>
+<a class="text-slate-400 hover:text-white transition-colors hover:scale-105 hover:bg-white/5 font-headline" href="#">Clients</a>
+<a class="text-slate-400 hover:text-white transition-colors hover:scale-105 hover:bg-white/5 font-headline" href="#">Contact</a>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary px-6 py-2.5 rounded-full font-bold font-headline tracking-tight squish-button shadow-[0_10px_20px_rgba(78,222,163,0.3)] active:scale-95 duration-150 ease-out">
+            Get Started
+        </button>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-32 pb-20 px-6 overflow-hidden">
+<div class="container mx-auto grid lg:grid-cols-2 gap-16 items-center">
+<div class="z-10">
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full mb-8 shadow-inner">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-bold uppercase tracking-widest text-primary-fixed-dim">Liquid Enterprise 2026</span>
+</div>
+<h1 class="font-headline text-6xl md:text-8xl font-black leading-tight tracking-tighter mb-8">
+                    Transforming <span class="text-primary italic">Waste</span> into Insights
+                </h1>
+<p class="text-xl text-on-surface-variant max-w-xl mb-12 leading-relaxed">
+                    Harnessing fluid intelligence and molecular dismantling to redefine urban sustainability. We don't just recycle; we re-engineer reality.
+                </p>
+<div class="flex flex-wrap gap-6">
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-black font-headline text-lg squish-button shadow-[0_20px_40px_rgba(78,222,163,0.4)] flex items-center gap-3">
+                        Launch Trashlytics
+                        <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+<button class="bg-surface-container-high border border-white/5 text-on-surface px-10 py-5 rounded-full font-bold font-headline text-lg squish-button hover:bg-surface-variant transition-all">
+                        View Demo
+                    </button>
+</div>
+</div>
+<div class="relative">
+<!-- 3D Glassmorphic Visualization -->
+<div class="relative z-10 floating">
+<div class="aspect-square rounded-full bg-gradient-to-br from-primary/20 to-tertiary/10 blur-3xl absolute -inset-10"></div>
+<div class="glass-card rounded-xl p-8 border border-white/10 shadow-2xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50"></div>
+<img alt="Trashlytics 3D Visualization" class="rounded-lg w-full h-[500px] object-cover mix-blend-screen opacity-90 group-hover:scale-105 transition-transform duration-700" data-alt="Abstract 3D glass sculpture reflecting vibrant green and gold lights representing data flow and organic waste transformation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfF97YXKDczgS_JpFvrC_B-Txb1gt5Yc9_8_Ibw5zHswHV5eg29N7atZS-m5YsR-yOyskU11ff7yp1D1y8WHTPgyC9q0iZjDu5uaVbycMP2aLAhAcMm9wUB1K6Cl9kAa2TLk4e_6WxZf68slXZ-tS2GD1W-kLBvTLGz-84RC1r8lbluNhN9AFiHsl1AJ7rlTzcSsEyQVLgA4nlJDJBncs7uvrSiKPVpF2B7NeCvrHcLIEjc_0ecDNtfZOPL4A7V93bZfGjKQXeQCCf"/>
+<div class="absolute bottom-12 right-12 bg-surface-container-highest/80 backdrop-blur-xl p-6 rounded-xl border border-white/10 shadow-2xl">
+<div class="text-primary font-black text-4xl font-headline">99.4%</div>
+<div class="text-xs uppercase tracking-widest text-on-surface-variant font-bold">Conversion Efficiency</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trashlytics Tech: 3D Squishy Cards -->
+<section class="py-32 px-6 bg-surface-container-low rounded-t-[5rem]">
+<div class="container mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl md:text-5xl font-black mb-6">The Trashlytics Engine</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Our proprietary stack leverages tactile computing and fluid mechanics to process complexity at scale.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-10">
+<!-- Sorting Card -->
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:scale-[1.02] transition-transform duration-500 border-t border-white/5">
+<div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8 shadow-inner">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Real-Time Sorting</h3>
+<p class="text-on-surface-variant mb-8">AI-driven tactile sensors identify molecular signatures in milliseconds, achieving surgical precision in waste streams.</p>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%] rounded-full shadow-[0_0_10px_#4edea3]"></div>
+</div>
+</div>
+<!-- Bio-Conversion Card -->
+<div class="bg-surface-container p-10 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:scale-[1.02] transition-transform duration-500 border-t border-white/5 relative">
+<div class="w-20 h-20 bg-tertiary/10 rounded-full flex items-center justify-center mb-8 shadow-inner">
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Bio-Conversion</h3>
+<p class="text-on-surface-variant mb-8">Proprietary enzymatic baths transform organic carbon into high-density liquid energy assets for the circular economy.</p>
+<div class="flex gap-2">
+<div class="h-10 w-20 bg-tertiary/20 rounded-full flex items-center justify-center">
+<span class="text-[10px] font-black text-tertiary">B-62</span>
+</div>
+<div class="h-10 w-20 bg-tertiary/20 rounded-full flex items-center justify-center">
+<span class="text-[10px] font-black text-tertiary">X-LITH</span>
+</div>
+</div>
+</div>
+<!-- Fluid Dynamics Card -->
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:scale-[1.02] transition-transform duration-500 border-t border-white/5">
+<div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8 shadow-inner">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">waves</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Fluid Dynamics</h3>
+<p class="text-on-surface-variant mb-8">Visualizing the flow of resources with real-time liquidity tracking across your entire enterprise infrastructure.</p>
+<div class="text-4xl font-black font-headline text-on-surface">1.2M <span class="text-sm font-normal text-on-surface-variant">m³/hr</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Consulting Services: Tactile Asymmetry -->
+<section class="py-32 px-6 overflow-hidden">
+<div class="container mx-auto">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="lg:w-1/2">
+<h2 class="font-headline text-5xl font-black mb-8 leading-tight">Strategic Dismantling <br/>&amp; Urban Mining</h2>
+<p class="text-lg text-on-surface-variant mb-12 max-w-lg">We consult on the fundamental restructuring of industrial output. From molecular level auditing to kinetic logistics, our experts deploy tactile hardware to your site.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary">hub</span>
+</div>
+<div>
+<h4 class="font-bold text-xl">Molecular Dismantling</h4>
+<p class="text-on-surface-variant">Breaking down legacy assets into raw potential.</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">precision_manufacturing</span>
+</div>
+<div>
+<h4 class="font-bold text-xl">Urban Mining</h4>
+<p class="text-on-surface-variant">Harvesting the latent value of metropolitan waste.</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-background">local_shipping</span>
+</div>
+<div>
+<h4 class="font-bold text-xl">Kinetic Logistics</h4>
+<p class="text-on-surface-variant">Fluid movement patterns for zero-friction transit.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 relative">
+<div class="relative w-full aspect-square max-w-md mx-auto">
+<div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="relative z-10 grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-4 rounded-xl shadow-2xl mt-12">
+<img alt="Molecular dismantling lab" class="rounded-lg h-64 w-full object-cover" data-alt="High-tech industrial laboratory with green laser beams illuminating floating microscopic particles in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbErzB4j7YSIEgA7CKtWaoNw1XS_gskfMisPwhNi2jx1rvfWr2_DJCpLSZ0pY8IQlsCcosnm5jjp2tY03e81NndZFh6KXUL62rMTxhO8Y_rS3ObuJ4mzU-u5fcY-VFYMvIxTY8DtiZ1Fhi4Q9oYEBl_aiNISJntSISIITzdtH9-kXvwj1FTx9FT6h0w-cgXFkoJBthUyoXg-OIMs7MZKMHspLrfD5F8hWcavNzVwKuunNSysofHBzsGw3g7ay-pAL_gEEyPgkno84M"/>
+</div>
+<div class="bg-surface-container p-4 rounded-xl shadow-2xl">
+<img alt="Urban mining site" class="rounded-lg h-64 w-full object-cover" data-alt="Close-up of futuristic circuit boards and recycled electronic components glowing with golden light in a high-contrast setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj0_3XO0xlxUdYOlr_3SlFkJaqBSmhcDUMWeMJkDVXDQvmHYnPDrKn9slOBK_lqDAO9Df-V16eB8jClpKBy0nyLq2TrwpWRUSOUTQPoKK8KFVDPW9B9FNiRlbracQtfwQt3s25C6tSrH6SlZ9fmiG_htq3kaqS7lujplqYQhyJ-4arKiDvIXP41Vha9W-MVKB9uxBex_nShMlbeloXG2FnXcRKabkaRTEsMOrodfQk6TgahTZ9Wxq8-PML7Wyr99SfSJN4s6R_U7py"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview: 3D UI -->
+<section class="py-32 px-6">
+<div class="container mx-auto">
+<div class="bg-surface-container-low rounded-xl p-1 md:p-4 shadow-[0_40px_100px_rgba(0,0,0,0.6)] border border-white/5 overflow-hidden perspective-1000">
+<div class="bg-background rounded-lg border border-white/10 overflow-hidden">
+<div class="p-6 border-b border-white/5 flex justify-between items-center bg-surface-container-lowest">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">analytics</span>
+</div>
+<span class="font-headline font-bold">Trashlytics Dashboard v4.0</span>
+</div>
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error-container"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+</div>
+</div>
+<div class="p-8 grid lg:grid-cols-4 gap-8">
+<div class="lg:col-span-3 space-y-8">
+<div class="grid md:grid-cols-3 gap-6">
+<div class="bg-surface-container-high p-6 rounded-xl border border-white/5 shadow-inner">
+<div class="text-on-surface-variant text-xs uppercase font-black mb-2">Throughput</div>
+<div class="text-3xl font-headline font-black text-primary">1.4 kT</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-white/5 shadow-inner">
+<div class="text-on-surface-variant text-xs uppercase font-black mb-2">Yield Factor</div>
+<div class="text-3xl font-headline font-black text-on-surface">0.982</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-xl border border-white/5 shadow-inner">
+<div class="text-on-surface-variant text-xs uppercase font-black mb-2">CO2 Credits</div>
+<div class="text-3xl font-headline font-black text-tertiary">+452</div>
+</div>
+</div>
+<div class="bg-surface-container-high h-64 rounded-xl border border-white/5 p-6 flex flex-col justify-end">
+<div class="flex items-end gap-2 h-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-[40%]"></div>
+<div class="w-full bg-primary/30 rounded-t-lg h-[60%]"></div>
+<div class="w-full bg-primary/40 rounded-t-lg h-[45%]"></div>
+<div class="w-full bg-primary/50 rounded-t-lg h-[80%]"></div>
+<div class="w-full bg-primary/60 rounded-t-lg h-[55%]"></div>
+<div class="w-full bg-primary rounded-t-lg h-[95%] shadow-[0_-5px_20px_rgba(78,222,163,0.5)]"></div>
+</div>
+<div class="mt-4 flex justify-between text-[10px] font-black uppercase tracking-tighter text-on-surface-variant">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-surface-container-highest p-6 rounded-xl h-full flex flex-col items-center justify-center text-center">
+<div class="w-32 h-32 rounded-full border-8 border-primary/20 border-t-primary animate-[spin_3s_linear_infinite] mb-6 flex items-center justify-center">
+<span class="text-2xl font-black font-headline">72%</span>
+</div>
+<h4 class="font-bold mb-2">Processing Load</h4>
+<p class="text-xs text-on-surface-variant italic">Optimization Engine: ON</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Clients: Moving Marquee -->
+<section class="py-20 bg-surface-container-lowest border-y border-white/5">
+<div class="marquee">
+<div class="marquee-content">
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Global Logistics Corp</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Terraform Industries</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Zenith Heavy Metals</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">UrbanX Networks</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Nova Energy Collective</span>
+</div>
+<div class="marquee-content">
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Global Logistics Corp</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Terraform Industries</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Zenith Heavy Metals</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">UrbanX Networks</span>
+<span class="text-3xl font-headline font-black text-on-background/20 uppercase italic tracking-tighter">Nova Energy Collective</span>
+</div>
+</div>
+</section>
+<!-- Why Choose Us: Vertical Flow -->
+<section class="py-32 px-6">
+<div class="container mx-auto max-w-4xl">
+<h2 class="font-headline text-5xl font-black mb-20 text-center">Why Advitia Labs?</h2>
+<div class="space-y-24 relative">
+<!-- Vertical Line -->
+<div class="absolute left-[2.45rem] top-0 bottom-0 w-px bg-gradient-to-b from-primary via-tertiary to-transparent hidden md:block"></div>
+<div class="flex flex-col md:flex-row gap-12 items-center relative">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center z-10 shadow-2xl border border-white/10 group">
+<span class="material-symbols-outlined text-primary text-3xl transition-transform group-hover:scale-125">auto_graph</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold mb-4">Scalable Architecture</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">Designed for multi-city deployment. Our systems grow as your footprint expands, managing petabytes of waste metadata with effortless liquidity.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center relative">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center z-10 shadow-2xl border border-white/10 group">
+<span class="material-symbols-outlined text-tertiary text-3xl transition-transform group-hover:scale-125">gavel</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold mb-4">Government Trust</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">Vetted by 14 global municipalities. We meet and exceed international sustainability regulations while maintaining enterprise security standards.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center relative">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center z-10 shadow-2xl border border-white/10 group">
+<span class="material-symbols-outlined text-primary text-3xl transition-transform group-hover:scale-125">nature_people</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold mb-4">Sustainability-Driven</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">We don't just calculate carbon; we eliminate it. Every module in Trashlytics is engineered to find the most ethical path for material recovery.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center relative">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex-shrink-0 flex items-center justify-center z-10 shadow-2xl border border-white/10 group">
+<span class="material-symbols-outlined text-on-background text-3xl transition-transform group-hover:scale-125">potted_plant</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold mb-4">Real-Time Intelligence</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed">Reactive monitoring that adjusts to market demand. Sell your reclaimed assets at the peak of the molecular commodities market.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full pt-20 pb-10 px-12 mt-20 bg-[#061423] rounded-t-[3rem] border-t border-white/5 shadow-[0_-20px_40px_rgba(0,0,0,0.3)]">
+<div class="container mx-auto">
+<div class="grid md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-2">
+<div class="flex items-center gap-2 mb-6">
+<svg class="w-10 h-10 inline" viewBox="0 0 64 64" fill="none" stroke="#e9c400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 10 C 32 10, 42 30, 32 50 C 22 30, 32 10, 32 10 Z"/>
+  <path d="M30 46 C 30 46, 16 38, 12 24 C 12 24, 16 16, 24 22 C 28 25, 30 38, 30 46 Z"/>
+  <path d="M34 46 C 34 46, 48 38, 52 24 C 52 24, 48 16, 40 22 C 36 25, 34 38, 34 46 Z"/>
+  <path d="M26 46 C 26 46, 10 44, 4 34 C 4 34, 10 32, 16 38 C 20 42, 26 46, 26 46 Z"/>
+  <path d="M38 46 C 38 46, 54 44, 60 34 C 60 34, 54 32, 48 38 C 44 42, 38 46, 38 46 Z"/>
+</svg>
+<span class="text-[#e9c400] font-bold uppercase tracking-widest font-headline text-2xl">Advitia Labs</span>
+</div>
+<p class="text-slate-500 max-w-sm mb-8 font-['Plus_Jakarta_Sans'] text-sm tracking-wide">
+                        Leading the transition to a waste-free world through tactile innovation and fluid resource management.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary transition-colors hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary transition-colors hover:text-on-primary" href="#">
+<span class="material-symbols-outlined">alternate_email</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-headline font-bold text-on-background mb-6">Resources</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">Terms of Service</a></li>
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">Security</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-on-background mb-6">Developer</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">API Docs</a></li>
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">System Status</a></li>
+<li><a class="text-slate-500 hover:text-[#4edea3] hover:translate-x-1 transition-transform inline-block text-sm" href="#">GitHub</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-500 font-['Plus_Jakarta_Sans'] text-sm tracking-wide">
+                    © 2024 Advitia Labs. Engineered for the Liquid Enterprise.
+                </p>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-600 font-bold uppercase tracking-widest">Powered by</span>
+<span class="text-primary font-black italic font-headline">Trashlytics Core™</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
